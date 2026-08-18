@@ -14,6 +14,9 @@ class HTMLBase (encode_base.EncodeBase):
 	def __init__(self, elementTitle):
 		super().__init__(elementTitle)
 		self.logger				=	logging.getLogger("HTMLBase")
+		self.className = ""
+		self.name = ""
+		self.id = ""
 
 	def __del__(self):
 		super().__del__()
@@ -51,12 +54,15 @@ class HTMLBase (encode_base.EncodeBase):
 	# SPECIFIC ADDITIONS
 	def setClass(self, className):
 		self.setAttrib("class", className)
+		self.className = className
 
 	def setId(self, Id):
 		self.setAttrib("id", Id)
+		self.id = Id
 
 	def setName(self, name):
 		self.setAttrib("name", "{name}".format(name = name))
+		self.name = name
 
 	def setReadonly(self):
 		self.setAttrib("readonly", "true")

@@ -33,7 +33,11 @@ class HTMLInputSelect (html_base.HTMLBase):
 	def __init__(self, name):
 		super().__init__(html_input.HTMLInputBase.SELECT)
 		self.logger				=	logging.getLogger("HTMLInputSelect")
+		self.setId(name)
+		self.setName(name)
 
+	def setSize(self, size):
+		self.setAttrib("size", size)
 
 	def __del__(self):
 		super().__del__()

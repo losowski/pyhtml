@@ -26,7 +26,6 @@ class HTMLFieldSet (html_form_base.HTMLFormBase):
 	def __init__(self, className):
 		super().__init__("fieldset")
 		self.logger				=	logging.getLogger("HTMLFieldSet")
-		self.className 			=	className
 		self.setClass(className)
 		
 
