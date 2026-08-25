@@ -57,8 +57,8 @@ class HTMLBase (encode_base.EncodeBase):
 
 	# SPECIFIC ADDITIONS
 	def setClass(self, className):
-		self.setAttrib("class", className)
-		self.className = className
+		self.className = self.className + " " + className
+		self.setAttrib("class", self.className)
 
 	def setId(self, Id):
 		self.setAttrib("id", Id)
