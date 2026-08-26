@@ -14,7 +14,7 @@ class HTMLBase (encode_base.EncodeBase):
 	def __init__(self, elementTitle):
 		super().__init__(elementTitle)
 		self.logger				=	logging.getLogger("HTMLBase")
-		self.className = ""
+		self.className = list()
 		self.name = ""
 		self.id = ""
 
@@ -57,8 +57,9 @@ class HTMLBase (encode_base.EncodeBase):
 
 	# SPECIFIC ADDITIONS
 	def setClass(self, className):
-		self.className = self.className + " " + className
-		self.setAttrib("class", self.className)
+		self.className.append(className)
+		classes = " ".join (className for className in self.className)
+		self.setAttrib("class", classes)
 
 	def setId(self, Id):
 		self.setAttrib("id", Id)
