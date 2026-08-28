@@ -52,7 +52,7 @@ class HTMLBase (encode_base.EncodeBase):
 		self.XMLObj.text = value
 
 	def appendValue(self, value):
-		self.XMLObj.text =  self.XMLObj.text + " " + value
+		self.XMLObj.text =  self.XMLObj.text + value
 
 
 	# SPECIFIC ADDITIONS
