@@ -9,20 +9,18 @@ import logging
 # Encoding base
 import xml.etree.ElementTree as ET
 from . import html_input
+from .. import html_button
 
 
 ## HTMLInputButton
-class HTMLInputButton (html_input.HTMLInputBase):
+class HTMLInputButton (html_button.HTMLButton):
 	def __init__(self, name, value):
-		super().__init__(html_input.HTMLInputBase.BUTTONGENERIC, name, name)
+		super().__init__(name, value)
 		self.logger				=	logging.getLogger("HTMLInputButton")
 
 	def __del__(self):
 		super().__del__()
 
-	def setOnClick(self, functionName):
-		name = "{name}()".format(name = functionName)
-		self.setAttrib("onclick", name)
 
 
 ## HTMLInputSubmit

@@ -11,15 +11,19 @@ from . import html_base
 
 
 class HTMLButton (html_base.HTMLBase):
-	def __init__(self, className):
+	def __init__(self, className, textToAdd):
 		super().__init__("button")
 		self.logger			=	logging.getLogger("HTMLButton")
 		self.setClass(className)
-
+		self.setValue(textToAdd)
 
 	def __del__(self):
 		super().__del__()
 
+
+	def noSubmit(self):
+		self.setAttrib("type", "button")
+	
 
 	def setOnClick(self, functionName):
 		name = "{name}()".format(name = functionName)

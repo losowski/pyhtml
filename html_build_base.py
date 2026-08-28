@@ -96,8 +96,7 @@ class HTMLBuildBase (html_base.HTMLBase):
 
 	## BUTTON
 	def addButton(self, className, textToAdd, div=False):
-		hButton = html_button.HTMLButton(className)
-		hButton.setValue(textToAdd)
+		hButton = html_button.HTMLButton(className, textToAdd)
 		# Make it Div
 		self.mkDiv(hButton, "button", className, div)
 		return hButton
